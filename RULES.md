@@ -847,7 +847,7 @@ Checks that the mapped name of a model is the expected snake case.
 ```ts
 z.object({
   compoundWords: z.array(z.string()).optional(),
-  irregularPlurals: z.record(z.string()).optional(),
+  irregularPlurals: z.record(z.string(), z.string()).optional(),
   pluralize: z.boolean().optional(),
   trimPrefix: z.string().optional(),
 })
