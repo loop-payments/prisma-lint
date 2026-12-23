@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  # Releases the current version, for example to retry a failed publish.
+  workflow_dispatch:
 
 jobs:
   version-check:
@@ -30,8 +32,7 @@ jobs:
   maybe-release:
     permissions:
       contents: write
+      id-token: write
     needs: 'version-check'
-    if: needs.version-check.outputs.new-version
+    if: github.ref == 'refs/heads/main' && (needs.version-check.outputs.new-version || github.event_name == 'workflow_dispatch')
     uses: ./.github/workflows/release.yml
-    secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

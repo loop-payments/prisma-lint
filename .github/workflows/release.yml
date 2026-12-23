@@ -2,10 +2,6 @@ name: Release
 
 on:
   workflow_call:
-    secrets:
-      NPM_TOKEN:
-        required: true
-  workflow_dispatch:
 
 concurrency:
   group: release
@@ -14,6 +10,7 @@ jobs:
   release:
     permissions:
       contents: write
+      id-token: write
     runs-on: ubuntu-latest
 
     steps:
@@ -30,7 +27,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '22.18.0'
+          node-version: '24'
 
       - name: Enable corepack
         run: corepack enable
@@ -41,10 +38,8 @@ jobs:
       - name: Build
         run: yarn build
 
+      # Publishes with npm trusted publishing (OIDC), so no token is needed.
       - name: Publish to NPM
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish
 
       - name: Generate release notes
