@@ -6,11 +6,11 @@ import { join as joinPath } from 'path';
 import chalk from 'chalk';
 import { program } from 'commander';
 import { cosmiconfig } from 'cosmiconfig';
-import { glob } from 'glob';
 
 import { readPackageUp } from 'read-package-up';
 
 import { getTruncatedFileName } from '#src/common/file.js';
+import { findFiles } from '#src/common/find-files.js';
 import { parseRules } from '#src/common/parse-rules.js';
 import { getSchemaPathFromPrismaConfig } from '#src/common/prisma-config.js';
 import { lintPrismaFiles } from '#src/lint-prisma-files.js';
@@ -110,10 +110,10 @@ const resolvePrismaFileNames = (paths: string[]) => {
     const isGlob = path.includes('*');
 
     if (isDirectory) {
-      const filesInDirectory = glob.sync(joinPath(path, '**/*.prisma'));
+      const filesInDirectory = findFiles(joinPath(path, '**/*.prisma'));
       resolvedFiles.push(...filesInDirectory);
     } else if (isGlob) {
-      const filesMatchingGlob = glob.sync(path);
+      const filesMatchingGlob = findFiles(path);
       resolvedFiles.push(...filesMatchingGlob);
     } else {
       resolvedFiles.push(path);
