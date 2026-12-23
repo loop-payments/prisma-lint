@@ -76,8 +76,22 @@ describe('parse rule config list', () => {
       expect(result.parseIssues.length).toEqual(1);
       expect(result.parseIssues[0]).toEqual(
         "Failed to parse config for rule 'fake-rule':\n" +
-          '  Expected string, received number',
+          '  Invalid input: expected string, received number',
       );
+      expect(result.rules.length).toEqual(0);
+    });
+
+    it('returns only the unrecognized key for a misspelled required key', () => {
+      const StrictConfig = z.object({ foo: z.string() }).strict();
+      const result = parseRules([{ ...fakeRule, configSchema: StrictConfig }], {
+        rules: {
+          'fake-rule': ['error', { fooo: 'bar' }],
+        },
+      });
+      expect(result.parseIssues).toEqual([
+        "Failed to parse config for rule 'fake-rule':\n" +
+          '  Unrecognized key: "fooo"',
+      ]);
       expect(result.rules.length).toEqual(0);
     });
   });

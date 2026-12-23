@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgrade the `zod` dependency to v4. Config parse errors now use the zod 4 messages, for example `Invalid input: expected string, received number`.
+
 ## 0.13.1 (2026-01-14)
 
 - [#799](https://github.com/loop-payments/prisma-lint/pull/799) Fix field parsing in `require-field-index` rule for `@@unique` attributes with named constraints.

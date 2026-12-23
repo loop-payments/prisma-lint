@@ -39,7 +39,9 @@ export const parseRules = (
       continue;
     }
     const rawRuleConfig = getRuleConfig(rawRuleValue);
-    const parsed = ruleDefinition.configSchema.safeParse(rawRuleConfig);
+    const parsed = ruleDefinition.configSchema.safeParse(rawRuleConfig, {
+      reportInput: true,
+    });
     if (parsed.success) {
       rules.push({
         ruleConfig: parsed.data,
@@ -55,8 +57,13 @@ export const parseRules = (
         deprecationWarnings.push(warning);
       }
     } else {
+      const [firstIssue] = parsed.error.issues;
       const issues = parsed.error.issues.map((issue) => issue.message);
-      if (issues.length > 1 && issues[0] === 'Required') {
+      if (
+        issues.length > 1 &&
+        firstIssue.code === 'invalid_type' &&
+        firstIssue.input === undefined
+      ) {
         issues.shift();
       }
       const parseIssue = [
