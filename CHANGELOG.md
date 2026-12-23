@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgrade the `@kejistan/enum` dependency to v1.
+
 ## 0.14.0 (2026-12-23)
 
 - Require Node.js 22.17 or later. Node.js 20 is no longer supported.
