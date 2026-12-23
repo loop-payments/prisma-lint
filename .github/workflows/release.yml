@@ -27,7 +27,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '24.14.1'
+          node-version: '24'
 
       - name: Enable corepack
         run: corepack enable
