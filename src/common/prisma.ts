@@ -67,7 +67,11 @@ export function getMappedName(args: AttributeArgument[]): string | undefined {
     return firstArg.value.replace(/"/g, '');
   }
   const filtered = args.filter((a) => {
-    if (typeof a !== 'object' || typeof a.value !== 'object') {
+    if (
+      typeof a !== 'object' ||
+      typeof a.value !== 'object' ||
+      a.value === null
+    ) {
       return false;
     }
     if (!a.value.hasOwnProperty('key')) {
@@ -100,6 +104,7 @@ export function isValue(value: Value | KeyValue): value is Value {
 export function isKeyValue(value: Value | KeyValue): value is KeyValue {
   if (
     typeof value === 'object' &&
+    value !== null &&
     !Array.isArray(value) &&
     value.type === 'keyValue'
   ) {
@@ -111,7 +116,10 @@ export function isKeyValue(value: Value | KeyValue): value is KeyValue {
 
 export function isFunc(value: Value): value is Func {
   return (
-    typeof value === 'object' && 'type' in value && value.type === 'function'
+    typeof value === 'object' &&
+    value !== null &&
+    'type' in value &&
+    value.type === 'function'
   );
 }
 
@@ -120,7 +128,7 @@ export function assertValueIsArray(value: Value): Array<Value> {
     return value as Array<Value>;
   }
 
-  if (typeof value === 'object') {
+  if (typeof value === 'object' && value !== null) {
     if (value.type === 'array') {
       return value.args;
     }

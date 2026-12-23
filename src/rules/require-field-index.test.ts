@@ -288,6 +288,31 @@ describe('require-field-index', () => {
       });
     });
 
+    describe('with partial @@index', () => {
+      it('returns no violations', async () => {
+        const violations = await run(`
+      model User {
+        tenantQid String
+        deletedAt DateTime?
+        @@index([tenantQid], where: { deletedAt: null })
+      }
+    `);
+        expect(violations.length).toEqual(0);
+      });
+    });
+
+    describe('with raw where clause before fields in partial @@unique', () => {
+      it('returns no violations', async () => {
+        const violations = await run(`
+      model User {
+        tenantQid String
+        @@unique(where: raw("deleted_at IS NULL"), fields: [tenantQid])
+      }
+    `);
+        expect(violations.length).toEqual(0);
+      });
+    });
+
     describe('with no index', () => {
       it('returns violation', async () => {
         const violations = await run(`
