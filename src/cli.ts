@@ -102,7 +102,7 @@ const getPathsFromArgsOrConfig = async (args: string[]) => {
   return [DEFAULT_PRISMA_FILE_PATH];
 };
 
-const resolvePrismaFileNames = (paths: string[]) => {
+const resolvePrismaFileNames = async (paths: string[]) => {
   const resolvedFiles = [];
 
   for (const path of paths) {
@@ -110,10 +110,10 @@ const resolvePrismaFileNames = (paths: string[]) => {
     const isGlob = path.includes('*');
 
     if (isDirectory) {
-      const filesInDirectory = findFiles(joinPath(path, '**/*.prisma'));
+      const filesInDirectory = await findFiles(joinPath(path, '**/*.prisma'));
       resolvedFiles.push(...filesInDirectory);
     } else if (isGlob) {
-      const filesMatchingGlob = findFiles(path);
+      const filesMatchingGlob = await findFiles(path);
       resolvedFiles.push(...filesMatchingGlob);
     } else {
       resolvedFiles.push(path);
@@ -166,7 +166,7 @@ const run = async () => {
   }
 
   const paths = await getPathsFromArgsOrConfig(args);
-  const fileNames = resolvePrismaFileNames(paths);
+  const fileNames = await resolvePrismaFileNames(paths);
   const fileViolationList = await lintPrismaFiles({
     rules,
     fileNames,

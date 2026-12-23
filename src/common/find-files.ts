@@ -1,4 +1,4 @@
-import { globSync } from 'fs';
+import { glob } from 'fs/promises';
 import { isAbsolute, relative } from 'path';
 
 /**
@@ -6,8 +6,10 @@ import { isAbsolute, relative } from 'path';
  * relative to the working directory, for example `../a.prisma` rather than
  * `../../lib/a.prisma` when running in `lib/b`.
  */
-export function findFiles(pattern: string): string[] {
-  return globSync(pattern).map((file) =>
-    isAbsolute(file) ? file : relative('', file),
-  );
+export async function findFiles(pattern: string): Promise<string[]> {
+  const files: string[] = [];
+  for await (const file of glob(pattern)) {
+    files.push(isAbsolute(file) ? file : relative('', file));
+  }
+  return files;
 }
