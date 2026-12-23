@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require Node.js 22.12 or later. Node.js 20 is no longer supported.
+- Upgrade the `@mrleebo/prisma-ast` dependency to 0.16 and the `glob` dependency to v15, which resolves `npm audit` findings in `lodash`, `glob`, and `minimatch`.
+- Support schemas with partial indexes, for example `@@index([tenantId], where: { deletedAt: null })`.
 - Upgrade the `zod` dependency to v4. Config parse errors now use the zod 4 messages, for example `Invalid input: expected string, received number`.
 
 ## 0.13.1 (2026-01-14)
